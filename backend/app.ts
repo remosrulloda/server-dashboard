@@ -4,6 +4,7 @@ import cors from "cors";
 
 import docker from "./docker.ts";
 import router from "./routes/container.ts";
+import { exec } from "node:child_process";
 
 const wsInstance = expressWs(express());
 const app = wsInstance.app;
@@ -41,6 +42,37 @@ app.ws("/ws/containers", (ws: any) => {
     clearInterval(interval);
     console.log("WebSocket client disconnected");
   });
+});
+
+// Terminals
+app.ws("/ws/terminal/:id", async (ws: any, req) => {
+  const containerId =
+    (Array.isArray(req.params.id) ? req.params.id[0] : req.params.id) || "";
+  try {
+    const container = docker.getContainer(containerId);
+    const exec = await container.exec({
+      Cmd: ["/bin/sh"],
+      AttachStdin: true,
+      AttachStdout: true,
+      AttachStderr: true,
+      Tty: true,
+    });
+    const stream = await exec.start({ hijack: true, stdin: true });
+
+    ws.on("message", (data: any) => {
+      stream.write(data);
+    });
+
+    stream.on("data", (chunk: Buffer) => {
+      ws.send(chunk);
+    });
+    ws.on("close", () => {
+      stream.destroy();
+    });
+  } catch (err) {
+    console.error(err);
+    ws.close();
+  }
 });
 
 app.use("/api/containers", router);

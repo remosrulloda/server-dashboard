@@ -43,17 +43,17 @@ function ContainerList() {
       console.error("WebSocket error:", event);
     });
 
-    socket.addEventListener("close", (event) => {
-      if (event.wasClean) {
-        console.log(
-          `Closed cleanly, code=${event.code}, reason=${event.reason}`,
-        );
-      } else {
-        console.log("Connection died");
-      }
+    socket.addEventListener("close", () => {
+      console.log("The connection has been closed successfully.");
     });
 
     return () => {
+      if (socket.readyState === WebSocket.CONNECTING) {
+        socket.addEventListener("open", () => socket.close());
+      } else {
+        socket.close();
+      }
+
       if (
         socketRef.current &&
         socketRef.current.readyState === WebSocket.OPEN

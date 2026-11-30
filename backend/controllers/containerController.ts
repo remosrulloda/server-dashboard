@@ -10,7 +10,6 @@ export const fetchContainers = async (req: any, res: any, next: any) => {
   }
 };
 
-// TODO: Get Info
 export const getContainerInfo = async (req: any, res: any, next: any) => {
   const containers = await docker.getContainer(req.params.id);
   containers.inspect((err, data) => {

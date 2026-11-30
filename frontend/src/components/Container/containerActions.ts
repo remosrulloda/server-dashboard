@@ -74,31 +74,24 @@ async function restartContainer(id: string) {
   });
 }
 
-function deleteContainer(id: string) {
-  const deletePromise = (async () => {
-    const response = await fetch(`${BASE_URL}/${id}`, { method: "DELETE" });
+// function deleteContainer(id: string) {
+//   const deletePromise = (async () => {
+//     const response = await fetch(`${BASE_URL}/${id}`, { method: "DELETE" });
 
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      throw new Error(errorData || `Server returned status ${response.status}`);
-    }
+//     if (!response.ok) {
+//       const errorData = await response.json().catch(() => ({}));
+//       throw new Error(errorData || `Server returned status ${response.status}`);
+//     }
 
-    return await response.json();
-  })();
+//     return await response.json();
+//   })();
 
-  toast.promise(deletePromise, {
-    loading: "Deleting container...",
-    success: (data) =>
-      `Successfully deleted container ${data?.container?.name ?? id}`,
-    error: (err) => `Failed to delete container: ${err.message}`,
-  });
-}
+//   toast.promise(deletePromise, {
+//     loading: "Deleting container...",
+//     success: (data) =>
+//       `Successfully deleted container ${data?.container?.name ?? id}`,
+//     error: (err) => `Failed to delete container: ${err.message}`,
+//   });
+// }
 
-export {
-  HOSTNAME,
-  startContainer,
-  stopContainer,
-  restartContainer,
-  deleteContainer,
-  getInfo,
-};
+export { HOSTNAME, startContainer, stopContainer, restartContainer, getInfo };

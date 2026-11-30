@@ -3,8 +3,8 @@ import { HOSTNAME } from "./containerActions";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import { fas } from "@fortawesome/free-solid-svg-icons";
 
-import ContainerActions from "./ContainerActionsComponent";
-import ContainerTerminal from "../ContainerTerminal";
+import ContainerActions from "./ContainerActions.tsx";
+import ContainerTerminal from "./TerminalPopup";
 
 library.add(fas);
 
@@ -13,7 +13,6 @@ interface ContainerProps {
   containerName: string;
   state: string;
   port?: number;
-  portLink: string;
 }
 
 export default function Container(props: ContainerProps) {
@@ -29,7 +28,7 @@ export default function Container(props: ContainerProps) {
         <a href={portLink}>Open</a>
       </button>
       <ContainerActions id={props.id} state={props.state} />
-      <ContainerTerminal />
+      <ContainerTerminal containerId={props.id} />
     </div>
   );
 }
