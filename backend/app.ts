@@ -79,7 +79,10 @@ app.ws("/ws/terminal/:id", async (ws: any, req) => {
 app.use("/api/containers", router);
 
 app.get("/", (req: Request, res: Response) => {
-  res.send("API Running");
+  res.status(200).json({
+    name: "Server Dashboard API",
+    status: "running",
+  });
 });
 
 app.listen(3000);
