@@ -129,3 +129,17 @@ export const restartContainer = async (req: any, res: any, next: any) => {
     res.status(500).json({ error: "Failed to restart container" });
   }
 };
+
+// Get container logs
+export const getContainerLogs = async (req: any, res: any, next: any) => {
+  try {
+    const container = await docker.getContainer(req.params.id);
+    const data: Buffer = await container.logs({
+      stdout: true,
+      stderr: true,
+    });
+    res.json(data.toString());
+  } catch (err) {
+    console.error(err);
+  }
+};

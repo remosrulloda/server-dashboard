@@ -1,0 +1,38 @@
+.title-btn-grp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.info-btn {
+  background: none;
+}
+
+.container-actions {
+  display: flex;
+  flex-direction: column;
+}
+
+.container-card {
+  border: 2px solid black;
+  padding: 20px 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: max-content;
+  margin: 0;
+  max-width: 100%;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+}
+
+.disabled {
+  color: #6c757d;
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: not-allowed;
+  text-decoration: none;
+}

@@ -16,4 +16,6 @@ router.post("/:id/stop", containerController.stopContainer);
 
 router.post("/:id/restart", containerController.restartContainer);
 
+router.get("/:id/logs", containerController.getContainerLogs);
+
 export default router;

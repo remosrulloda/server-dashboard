@@ -6,20 +6,12 @@ import "../../assets/terminal.css";
 
 interface shellProps {
   containerId: string;
-  isOpen: boolean;
 }
 
 const HOSTNAME = window.location.hostname;
 
-export default function ContainerShell({ containerId, isOpen }: shellProps) {
+export default function ContainerShell({ containerId }: shellProps) {
   const terminalRef = useRef<HTMLDivElement>(null);
-  const fitAddonRef = useRef<FitAddon | null>(null);
-
-  useEffect(() => {
-    if (isOpen && fitAddonRef.current) {
-      fitAddonRef.current.fit();
-    }
-  }, [isOpen]);
 
   useEffect(() => {
     if (!terminalRef.current) return;
@@ -34,9 +26,11 @@ export default function ContainerShell({ containerId, isOpen }: shellProps) {
     });
 
     const fitAddon = new FitAddon();
-    fitAddonRef.current = fitAddon;
     terminal.loadAddon(fitAddon);
     terminal.open(terminalRef.current);
+
+    const resizeObserver = new ResizeObserver(() => fitAddon.fit());
+    resizeObserver.observe(terminalRef.current);
 
     const socket = new WebSocket(
       `ws://${HOSTNAME}:3000/ws/terminal/${containerId}`,
@@ -67,6 +61,7 @@ export default function ContainerShell({ containerId, isOpen }: shellProps) {
     });
 
     return () => {
+      resizeObserver.disconnect();
       disposable.dispose();
       if (socket.readyState === WebSocket.CONNECTING) {
         socket.addEventListener("open", () => socket.close());

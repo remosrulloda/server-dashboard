@@ -25,9 +25,7 @@ const getInfo = (id: string) => {
     if (!response.ok) {
       throw new Error(`Server returned status ${response.status}`);
     }
-    const info = await response.json();
-    console.log(info);
-    // return await response.json();
+    return await response.json();
   })();
 
   toast.promise(getInfoPromise, {
@@ -74,24 +72,23 @@ async function restartContainer(id: string) {
   });
 }
 
-// function deleteContainer(id: string) {
-//   const deletePromise = (async () => {
-//     const response = await fetch(`${BASE_URL}/${id}`, { method: "DELETE" });
+async function getLogs(id: string) {
+  const response = await fetch(`${BASE_URL}/${id}/logs`, {
+    method: "GET",
+  });
 
-//     if (!response.ok) {
-//       const errorData = await response.json().catch(() => ({}));
-//       throw new Error(errorData || `Server returned status ${response.status}`);
-//     }
+  if (!response.ok) {
+    throw new Error(`Server returned status ${response.status}`);
+  }
 
-//     return await response.json();
-//   })();
+  return await response.json();
+}
 
-//   toast.promise(deletePromise, {
-//     loading: "Deleting container...",
-//     success: (data) =>
-//       `Successfully deleted container ${data?.container?.name ?? id}`,
-//     error: (err) => `Failed to delete container: ${err.message}`,
-//   });
-// }
-
-export { HOSTNAME, startContainer, stopContainer, restartContainer, getInfo };
+export {
+  HOSTNAME,
+  startContainer,
+  stopContainer,
+  restartContainer,
+  getInfo,
+  getLogs,
+};

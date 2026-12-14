@@ -66,6 +66,7 @@ app.ws("/ws/terminal/:id", async (ws: any, req) => {
     stream.on("data", (chunk: Buffer) => {
       ws.send(chunk);
     });
+
     ws.on("close", () => {
       stream.destroy();
     });

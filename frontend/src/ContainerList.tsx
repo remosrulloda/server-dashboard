@@ -23,8 +23,31 @@ function ContainerList() {
   const socketRef = useRef<WebSocket | null>(null);
 
   useEffect(() => {
+    const closeSocket = () => {
+      const socket = socketRef.current;
+      if (!socket) return;
+
+      if (socket.readyState === WebSocket.CONNECTING) {
+        socket.addEventListener("open", () => socket.close(), { once: true });
+      } else if (socket.readyState === WebSocket.OPEN) {
+        socket.close();
+      }
+      socketRef.current = null;
+    };
+
+    const connectSocket = () => {
+      if (
+        (socketRef.current &&
+          socketRef.current.readyState === WebSocket.OPEN) ||
+        socketRef.current?.readyState === WebSocket.CONNECTING
+      )
+        return;
+    };
+
     const socket = new WebSocket(wsUri);
     socketRef.current = socket;
+
+    connectSocket();
 
     socket.addEventListener("open", () => {
       console.log("connected");
@@ -47,20 +70,18 @@ function ContainerList() {
       console.log("The connection has been closed successfully.");
     });
 
-    return () => {
-      if (socket.readyState === WebSocket.CONNECTING) {
-        socket.addEventListener("open", () => socket.close());
-      } else {
-        socket.close();
-      }
+    connectSocket();
 
-      if (
-        socketRef.current &&
-        socketRef.current.readyState === WebSocket.OPEN
-      ) {
-        socketRef.current.close();
-      }
+    const handlePageHide = () => {
+      closeSocket();
     };
+
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) connectSocket();
+    };
+
+    window.addEventListener("pagehide", handlePageHide);
+    window.addEventListener("pageshow", handlePageShow);
   }, []);
 
   return (
