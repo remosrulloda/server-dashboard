@@ -2,6 +2,7 @@ import {
   startContainer,
   stopContainer,
   restartContainer,
+  getInfo,
 } from "./containerActions";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -93,6 +94,10 @@ function ContainerActions({ id, state, portLink }: ContainerActionsProps) {
           <button onClick={() => restartContainer(id)}>
             <FontAwesomeIcon icon={faRefresh} />
             <span> Restart</span>
+          </button>
+          <button onClick={() => getInfo(id)}>
+            <FontAwesomeIcon icon={faInfoCircle} />
+            <span> Info</span>
           </button>
           <button onClick={() => openDialog("terminal")} disabled={!isOn}>
             <FontAwesomeIcon icon={faTerminal} />

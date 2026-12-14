@@ -25,7 +25,9 @@ const getInfo = (id: string) => {
     if (!response.ok) {
       throw new Error(`Server returned status ${response.status}`);
     }
-    return await response.json();
+    const res = await response.json();
+    console.log(res);
+    return res;
   })();
 
   toast.promise(getInfoPromise, {
